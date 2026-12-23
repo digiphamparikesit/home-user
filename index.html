@@ -6,506 +6,218 @@
 <title>Digipharm V.4-user</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --green-50:#f2faf5;
-    --green-100:#e3f4ea;
-    --green-200:#c9ecd6;
-    --green-300:#a7e8c6;
-    --green-400:#4caf7d;
-    --green-500:#2f9e68;
-    --green-600:#23825a;
-    --green-700:#1a6344;
-    --green-900:#0d3527;
-
-    --ink:#0f2a20;
-    --muted:#5f7d6e;
-    --white:#ffffff;
-    --line:#e6efe9;
-
-    --radius-lg:20px;
-    --radius-md:14px;
-    --shadow-sm:0 1px 2px rgba(13,53,39,.05), 0 8px 24px -18px rgba(13,53,39,.35);
-    --shadow-md:0 12px 34px -16px rgba(13,53,39,.35);
+    --white:#FFFFFF;
+    --mist:#F2FAF5;
+    --mint:#D5F0DF;
+    --leaf:#2FA36B;
+    --green:#1B7F55;
+    --deep:#0E3B2A;
+    --ink:#14291F;
+    --muted:#667D70;
+    --line:rgba(27,127,85,.14);
   }
-
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    font-family:'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
     color:var(--ink);
+    background:linear-gradient(180deg,#fff 0%,var(--mist) 100%);
     min-height:100vh;
-    padding:44px 22px 72px;
-    background:linear-gradient(180deg,#f8fcf9 0%, #eff7f1 55%, #e9f4ec 100%);
-    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
 
-  /* ===================== BACKDROP ANIMASI ===================== */
-  .backdrop{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    overflow:hidden;
-    pointer-events:none;
-  }
+  /* ===== BACKDROP ANIMASI ===== */
+  .backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
   .blob{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(72px);
-    opacity:.55;
+    position:absolute;border-radius:50%;
+    filter:blur(70px);opacity:.55;
     will-change:transform;
   }
-  .b1{
-    width:520px;height:520px;top:-170px;left:-130px;
-    background:radial-gradient(circle at 32% 32%, #86dcaa, #cdeedb 72%);
-    animation:drift1 22s ease-in-out infinite;
+  .b1{width:520px;height:520px;background:#BDE9CE;top:-160px;left:-120px;animation:drift1 22s ease-in-out infinite}
+  .b2{width:440px;height:440px;background:#9ADBB5;bottom:-140px;right:-100px;animation:drift2 26s ease-in-out infinite}
+  .b3{width:340px;height:340px;background:#E3F7EA;top:38%;left:46%;animation:drift3 30s ease-in-out infinite}
+  @keyframes drift1{50%{transform:translate(160px,120px) scale(1.15)}}
+  @keyframes drift2{50%{transform:translate(-180px,-110px) scale(1.1)}}
+  @keyframes drift3{50%{transform:translate(-140px,90px) scale(.9)}}
+
+  .caps{
+    position:absolute;width:70px;height:26px;border-radius:999px;
+    border:1.5px solid rgba(27,127,85,.28);
+    background:linear-gradient(90deg,rgba(47,163,107,.16) 50%,rgba(255,255,255,.55) 50%);
+    left:var(--x);top:110%;
+    animation:rise var(--d) linear infinite;
+    animation-delay:var(--delay);
+    transform:rotate(var(--r));
   }
-  .b2{
-    width:440px;height:440px;top:14%;right:-150px;
-    background:radial-gradient(circle at 58% 42%, #9ee7c1, #e2f6ea 72%);
-    animation:drift2 27s ease-in-out infinite;
-  }
-  .b3{
-    width:620px;height:620px;bottom:-300px;left:26%;
-    background:radial-gradient(circle at 50% 50%, #b8ecca, #eefaf3 72%);
-    animation:drift3 32s ease-in-out infinite;
-  }
-  .b4{
-    width:300px;height:300px;top:58%;left:-100px;
-    background:radial-gradient(circle at 50% 50%, #d6f2e1, #ffffff 72%);
-    animation:drift2 19s ease-in-out infinite reverse;
+  @keyframes rise{
+    from{transform:translateY(0) rotate(var(--r))}
+    to{transform:translateY(-130vh) rotate(calc(var(--r) + 200deg))}
   }
 
-  @keyframes drift1{
-    0%,100%{transform:translate(0,0) scale(1);}
-    33%{transform:translate(70px,50px) scale(1.08);}
-    66%{transform:translate(30px,-40px) scale(.96);}
-  }
-  @keyframes drift2{
-    0%,100%{transform:translate(0,0) scale(1);}
-    50%{transform:translate(-80px,60px) scale(1.12);}
-  }
-  @keyframes drift3{
-    0%,100%{transform:translate(0,0) scale(1);}
-    40%{transform:translate(-60px,-70px) scale(1.06);}
-    75%{transform:translate(50px,-20px) scale(.95);}
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .blob{animation:none;}
-    .card{animation:none !important;}
-  }
-
-  /* ===================== LAYOUT ===================== */
-  .wrap{max-width:1100px;margin:0 auto;}
+  /* ===== LAYOUT ===== */
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:26px 22px 64px}
 
   header{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    margin-bottom:34px;
-    flex-wrap:wrap;
+    position:sticky;top:0;z-index:10;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
   }
-
+  .bar{
+    max-width:1120px;margin:0 auto;padding:14px 22px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
   .logo{
-    width:50px;height:50px;
-    border-radius:16px;
-    background:linear-gradient(150deg, var(--green-500), var(--green-700));
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 10px 22px -12px rgba(26,99,68,.75);
-    flex-shrink:0;
+    width:52px;height:52px;border-radius:16px;background:var(--green);
+    display:grid;place-items:center;flex-shrink:0;
+    box-shadow:0 8px 22px rgba(27,127,85,.28);
+    transition:transform .18s ease;
   }
-  .logo svg{width:25px;height:25px;}
+  .logo:hover{transform:rotate(-8deg) scale(1.06)}
+  .logo:focus-visible,.card:focus-visible,.search input:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+  .logo svg{width:26px;height:26px}
+  .title{flex:1;min-width:200px}
+  h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.03em;color:var(--deep);line-height:1.1}
+  .title p{color:var(--muted);font-size:14px;margin-top:5px}
 
-  .brand h1{
-    margin:0;
-    font-size:26px;
-    font-weight:800;
-    letter-spacing:-.02em;
+  .search{position:relative;width:min(100%,300px)}
+  .search input{
+    width:100%;padding:12px 16px 12px 42px;font:inherit;font-size:14px;color:var(--ink);
+    background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:14px;
+    transition:border-color .2s,box-shadow .2s;
   }
-  .brand h1 span{color:var(--green-500);}
-  .brand p{
-    margin:3px 0 0;
-    font-size:13px;
-    font-weight:500;
-    color:var(--muted);
-  }
+  .search input:focus{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(47,163,107,.14)}
+  .search svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted)}
 
-  .badge{
-    margin-left:auto;
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:.08em;
-    color:var(--green-700);
-    background:var(--white);
-    border:1px solid var(--line);
-    padding:8px 15px;
-    border-radius:999px;
-    box-shadow:var(--shadow-sm);
-  }
-  .badge::before{
-    content:"";
-    width:7px;height:7px;border-radius:50%;
-    background:var(--green-400);
-    box-shadow:0 0 0 0 rgba(76,175,125,.55);
-    animation:pulse 2.2s ease-out infinite;
-  }
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(76,175,125,.5);}
-    70%{box-shadow:0 0 0 9px rgba(76,175,125,0);}
-    100%{box-shadow:0 0 0 0 rgba(76,175,125,0);}
-  }
+  .meta{font-size:13px;color:var(--muted);margin-bottom:16px}
 
-  /* ===================== SECTION HEAD ===================== */
-  .section-head{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin:0 0 16px;
-  }
-  .section-head h2{
-    margin:0;
-    font-size:11.5px;
-    font-weight:700;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--green-700);
-  }
-  .section-head .count{
-    font-size:11px;
-    font-weight:600;
-    color:var(--green-700);
-    background:var(--green-100);
-    border:1px solid var(--green-200);
-    padding:3px 10px;
-    border-radius:999px;
-  }
-  .section-head .line{
-    flex:1;
-    height:1px;
-    background:linear-gradient(90deg, var(--green-200), transparent);
-  }
-
-  /* ===================== GRID KARTU ===================== */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(232px, 1fr));
-    gap:14px;
-  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 
   .card{
-    display:grid;
-    grid-template-columns:auto 1fr auto;
-    align-items:center;
-    gap:12px;
-    padding:14px 16px;
-    background:rgba(255,255,255,.86);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border:1px solid var(--line);
-    border-radius:var(--radius-md);
-    box-shadow:var(--shadow-sm);
-    text-decoration:none;
-    color:inherit;
-    cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
-    transition:transform .22s cubic-bezier(.2,.7,.3,1),
-               box-shadow .22s ease,
-               border-color .22s ease,
-               background .22s ease;
-    animation:rise .5s cubic-bezier(.2,.7,.3,1) both;
-    animation-delay:calc(var(--i, 0) * 32ms);
+    display:flex;gap:14px;align-items:flex-start;
+    padding:18px;text-decoration:none;color:inherit;
+    background:rgba(255,255,255,.78);backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:18px;
+    transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
   }
+  .card:hover{
+    transform:translateY(-3px);background:#fff;border-color:rgba(47,163,107,.5);
+    box-shadow:0 12px 28px rgba(27,127,85,.12);
+  }
+  .card:active{transform:scale(.98)}
+  .ic{
+    width:44px;height:44px;border-radius:13px;background:var(--mint);
+    display:grid;place-items:center;font-size:22px;flex-shrink:0;
+    transition:background .2s;
+  }
+  .card:hover .ic{background:var(--leaf)}
+  .txt h3{font-size:14.5px;font-weight:700;color:var(--deep);line-height:1.3}
+  .txt p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
 
-  @keyframes rise{
-    from{opacity:0;transform:translateY(12px);}
-    to{opacity:1;transform:translateY(0);}
-  }
+  .empty{display:none;text-align:center;color:var(--muted);padding:48px 0;font-size:14px}
 
-  .card .ico{
-    width:42px;height:42px;
-    border-radius:13px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:19px;
-    background:linear-gradient(150deg, #f0faf4, #e0f3e8);
-    border:1px solid #d9efe2;
-    flex-shrink:0;
-    transition:transform .22s ease, background .22s ease;
-  }
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:48px}
 
-  .card .label{
-    font-size:12.8px;
-    font-weight:600;
-    line-height:1.35;
-    color:var(--ink);
+  @media (max-width:520px){
+    .wrap{padding-top:18px}
+    .grid{grid-template-columns:1fr}
+    .search{width:100%}
   }
-
-  .card .arrow{
-    font-size:13px;
-    font-weight:700;
-    color:var(--green-500);
-    opacity:0;
-    transform:translateX(-4px);
-    transition:opacity .22s ease, transform .22s ease;
-  }
-
-  @media (hover:hover){
-    .card:hover{
-      transform:translateY(-4px);
-      background:#ffffff;
-      border-color:var(--green-200);
-      box-shadow:var(--shadow-md);
-    }
-    .card:hover .ico{transform:scale(1.06);background:linear-gradient(150deg,#e7f7ee,#d3efdf);}
-    .card:hover .arrow{opacity:1;transform:translateX(0);}
-  }
-
-  .card:active{
-    transform:translateY(-1px) scale(.985);
-    box-shadow:var(--shadow-sm);
-  }
-
-  /* ===================== MENU CEPAT ===================== */
-  .quick{
-    margin-top:38px;
-    padding:24px 24px 26px;
-    background:rgba(255,255,255,.86);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border:1px solid var(--line);
-    border-radius:var(--radius-lg);
-    box-shadow:var(--shadow-sm);
-  }
-  .quick .section-head{margin-bottom:16px;}
-
-  .pills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:9px;
-  }
-  .pill{
-    font-size:12px;
-    font-weight:600;
-    color:var(--green-700);
-    background:var(--green-50);
-    border:1px solid var(--green-200);
-    padding:8px 15px;
-    border-radius:999px;
-    text-decoration:none;
-    transition:background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
-  }
-  .pill:hover{
-    background:linear-gradient(150deg, var(--green-500), var(--green-700));
-    border-color:transparent;
-    color:#ffffff;
-    transform:translateY(-2px);
-  }
-  .pill:active{transform:translateY(0) scale(.98);}
-
-  /* ===================== FOOTER ===================== */
-  footer{
-    margin-top:38px;
-    text-align:center;
-    font-size:11.5px;
-    font-weight:500;
-    color:var(--muted);
-  }
-  footer b{color:var(--green-700);font-weight:700;}
-
-  /* ===================== RESPONSIVE ===================== */
-  @media (max-width:640px){
-    body{padding:30px 16px 56px;}
-    header{gap:12px;margin-bottom:26px;}
-    .brand h1{font-size:21px;}
-    .brand p{font-size:11.5px;}
-    .badge{margin-left:0;order:3;}
-    .grid{grid-template-columns:repeat(auto-fill, minmax(158px, 1fr));gap:10px;}
-    .card{padding:12px;gap:9px;border-radius:13px;}
-    .card .ico{width:36px;height:36px;border-radius:11px;font-size:16px;}
-    .card .label{font-size:11.5px;}
-    .card .arrow{display:none;}
-    .quick{padding:18px;border-radius:16px;}
+  @media (prefers-reduced-motion:reduce){
+    .blob,.caps{animation:none}
+    .caps{top:60%}
+    .card,.logo{transition:none}
   }
 </style>
 </head>
 <body>
 
-  <!-- BACKDROP ANIMASI -->
-  <div class="backdrop" aria-hidden="true">
-    <span class="blob b1"></span>
-    <span class="blob b2"></span>
-    <span class="blob b3"></span>
-    <span class="blob b4"></span>
+<div class="backdrop" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <span class="caps" style="--x:8%;--d:34s;--delay:-6s;--r:25deg"></span>
+  <span class="caps" style="--x:24%;--d:42s;--delay:-24s;--r:-40deg"></span>
+  <span class="caps" style="--x:46%;--d:38s;--delay:-14s;--r:70deg"></span>
+  <span class="caps" style="--x:63%;--d:46s;--delay:-34s;--r:-15deg"></span>
+  <span class="caps" style="--x:80%;--d:36s;--delay:-2s;--r:50deg"></span>
+  <span class="caps" style="--x:92%;--d:44s;--delay:-20s;--r:-65deg"></span>
+</div>
+
+<header>
+  <div class="bar">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)" fill="#fff"/><line x1="9.2" y1="9.2" x2="14.8" y2="14.8" stroke="#1B7F55" stroke-width="1.8"/></svg>
+    </div>
+    <div class="title">
+      <h1>Digipharm V.4-user</h1>
+      <p>Portal terpusat untuk seluruh aplikasi Digipharm</p>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari aplikasi" autocomplete="off" aria-label="Cari aplikasi">
+    </label>
   </div>
+</header>
 
-  <div class="wrap">
+<div class="wrap">
 
-    <header>
-      <div class="logo">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2 L21 6 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V6 Z" stroke="#eafff2" stroke-width="1.6"/>
-          <path d="M8.5 12.2 L11 14.6 L15.8 9.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="brand">
-        <h1>Digi<span>pharm</span> V.4-user</h1>
-        <p>Portal terpusat untuk seluruh aplikasi Digipharm</p>
-      </div>
-      <div class="badge">V.4-USER</div>
-    </header>
+  <p class="meta" id="meta"></p>
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty">Tidak ada aplikasi yang cocok. Coba kata kunci lain.</p>
 
-    <div class="section-head">
-      <h2>Semua Aplikasi</h2>
-      <span class="count">18 aplikasi</span>
-      <span class="line"></span>
-    </div>
+  <footer>Digipharm V.4-user — Dashboard Internal Aplikasi</footer>
+</div>
 
-    <div class="grid">
+<script>
+/* CARA EDIT: ubah/tambah baris pada daftar APPS: [ikon, judul, deskripsi, link] */
+const APPS = [
+  ["📦", "Mutasi Obat & BMHP", "Data amprahan obat & BMHP tiap ruangan.", "https://form-mutasi-obat-bmhp.netlify.app/"],
+  ["🗓️", "Jadwal Staff + Form Izin", "Jadwal shift staf dan pengajuan izin.", "https://digiphamparikesit.github.io/jadwal-new/"],
+  ["⏰", "Expired Obat & BMHP", "Laporan obat dan BMHP mendekati atau sudah kadaluarsa.", "https://lap-obatbmhp-exp.netlify.app/"],
+  ["🧮", "Fascon", "Kalkulator obat untuk perhitungan cepat dan akurat.", "https://digiphamparikesit.github.io/fascon/"],
+  ["📣", "Broadcast WA", "Kirim pesan broadcast WhatsApp secara cepat dan terstruktur.", "https://digiphamparikesit.github.io/broadcast-wa/"],
+  ["📊", "SDM", "Data SDM, jenis kelamin, dan profesi tenaga kerja.", "https://digiphamparikesit.github.io/sdm/"],
+  ["🦴", "Plate & Screw", "Pengelolaan dan pendataan plate & screw alat kesehatan.", "https://digiphamparikesit.github.io/plate-screw/"],
+  ["🩺", "Log Farmasi Klinis", "Logbook kegiatan farmasi klinis.", "https://digiphamparikesit.github.io/logbook-farklin/"],
+  ["📆", "Laporan Harian Depo", "Laporan kegiatan harian depo farmasi.", "https://digiphamparikesit.github.io/laporan-harian-farmasi/"],
+  ["📝", "Laporan Harian NEW", "Laporan harian instalasi farmasi (versi baru).", "https://digiphamparikesit.github.io/lap-ifrs/index.html"],
+  ["📓", "Catatan", "Catatan internal farmasi.", "https://digiphamparikesit.github.io/cttn/"],
+  ["🔍", "Supervisi Farmasi", "Kegiatan supervisi farmasi.", "https://digiphamparikesit.github.io/sprvs-farm/login.html"],
+  ["🎥", "Zoom Meeting", "Ruang rapat online Zoom.", "https://telkomsel.zoom.us/j/3909323986?pwd=fIo6kxZgET5p49IUceJG3GmaApuzcH.1"],
+  ["📈", "Laporan Obat Program", "Laporan penggunaan obat program.", "https://obat-program-rs.netlify.app/"],
+  ["📋", "RKO Obat & BMHP", "Rencana kebutuhan obat dan BMHP.", "https://digiphamparikesit.github.io/rko-obat-bmhp/"],
+  ["📚", "Dokumen Regulasi & SPO Farmasi", "Folder regulasi dan SPO farmasi.", "https://drive.google.com/drive/folders/1sLYUZ7m6OOae4fhdY5XUw_xNBHkw1sv6?usp=drive_link"],
+  ["📋", "RKO V2", "Rencana kebutuhan obat versi 2.", "https://rko-obatbmhp-v2.netlify.app/login.html"],
+  ["📣", "Broadcast WA NEW", "Versi baru pengiriman broadcast WhatsApp.", "https://digiphamparikesit.github.io/bcwa-new/"],
+  ["⚠️", "Medication Error", "Sistem monitoring medication error.", "https://digiphamparikesit.github.io/form-ME/"]
+];
 
-      <a class="card" style="--i:1" href="https://form-mutasi-obat-bmhp.netlify.app/" target="_blank" rel="noopener" aria-label="Mutasi Obat & BMHP">
-        <span class="ico">📦</span>
-        <span class="label">Mutasi Obat &amp; BMHP</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
+const grid = document.getElementById('grid');
+const meta = document.getElementById('meta');
+const empty = document.getElementById('empty');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
-      <a class="card" style="--i:2" href="https://digiphamparikesit.github.io/jadwal-new/" target="_blank" rel="noopener" aria-label="Jadwal Staff + Form Izin">
-        <span class="ico">🗓️</span>
-        <span class="label">Jadwal Staff + Form Izin</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
+function render(list){
+  grid.innerHTML = list.map(a =>
+    `<a class="card" href="${a[3]}" target="_blank" rel="noopener">
+      <div class="ic">${a[0]}</div>
+      <div class="txt"><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div>
+    </a>`).join('');
+  meta.textContent = list.length + ' aplikasi';
+  empty.style.display = list.length ? 'none' : 'block';
+}
 
-      <a class="card" style="--i:3" href="https://lap-obatbmhp-exp.netlify.app/" target="_blank" rel="noopener" aria-label="Expired Obat & BMHP">
-        <span class="ico">⏰</span>
-        <span class="label">Expired Obat &amp; BMHP</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
+document.getElementById('q').addEventListener('input', e => {
+  const k = e.target.value.trim().toLowerCase();
+  render(APPS.filter(a => (a[1] + ' ' + a[2]).toLowerCase().includes(k)));
+});
 
-      <a class="card" style="--i:4" href="https://digiphamparikesit.github.io/fascon/" target="_blank" rel="noopener" aria-label="Fascon">
-        <span class="ico">🧮</span>
-        <span class="label">Fascon</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:5" href="https://digiphamparikesit.github.io/broadcast-wa/" target="_blank" rel="noopener" aria-label="Broadcast WA">
-        <span class="ico">📣</span>
-        <span class="label">Broadcast WA</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:6" href="https://digiphamparikesit.github.io/sdm/" target="_blank" rel="noopener" aria-label="SDM">
-        <span class="ico">📊</span>
-        <span class="label">SDM</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:7" href="https://digiphamparikesit.github.io/plate-screw/" target="_blank" rel="noopener" aria-label="Plate & Screw">
-        <span class="ico">🦴</span>
-        <span class="label">Plate &amp; Screw</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:8" href="https://digiphamparikesit.github.io/logbook-farklin/" target="_blank" rel="noopener" aria-label="Log Farmasi Klinis">
-        <span class="ico">🩺</span>
-        <span class="label">Log Farmasi Klinis</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:9" href="https://digiphamparikesit.github.io/laporan-harian-farmasi/" target="_blank" rel="noopener" aria-label="Laporan Harian Depo">
-        <span class="ico">📆</span>
-        <span class="label">Laporan Harian Depo</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:10" href="https://digiphamparikesit.github.io/lap-ifrs/index.html" target="_blank" rel="noopener" aria-label="Laporan Harian NEW">
-        <span class="ico">📝</span>
-        <span class="label">Laporan Harian NEW</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:11" href="https://digiphamparikesit.github.io/cttn/" target="_blank" rel="noopener" aria-label="Catatan">
-        <span class="ico">📓</span>
-        <span class="label">Catatan</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:12" href="https://digiphamparikesit.github.io/sprvs-farm/login.html" target="_blank" rel="noopener" aria-label="Supervisi Farmasi">
-        <span class="ico">🔍</span>
-        <span class="label">Supervisi Farmasi</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:13" href="https://telkomsel.zoom.us/j/3909323986?pwd=fIo6kxZgET5p49IUceJG3GmaApuzcH.1" target="_blank" rel="noopener" aria-label="Zoom Meeting">
-        <span class="ico">🎥</span>
-        <span class="label">Zoom Meeting</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:14" href="https://obat-program-rs.netlify.app/" target="_blank" rel="noopener" aria-label="Laporan Obat Program">
-        <span class="ico">📈</span>
-        <span class="label">Laporan Obat Program</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:15" href="https://digiphamparikesit.github.io/rko-obat-bmhp/" target="_blank" rel="noopener" aria-label="RKO Obat & BMHP">
-        <span class="ico">📋</span>
-        <span class="label">RKO Obat &amp; BMHP</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:16" href="https://drive.google.com/drive/folders/1sLYUZ7m6OOae4fhdY5XUw_xNBHkw1sv6?usp=drive_link" target="_blank" rel="noopener" aria-label="Dokumen Regulasi & SPO Farmasi">
-        <span class="ico">📚</span>
-        <span class="label">Dokumen Regulasi &amp; SPO Farmasi</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:17" href="https://rko-obatbmhp-v2.netlify.app/login.html" target="_blank" rel="noopener" aria-label="RKO V2">
-        <span class="ico">📋</span>
-        <span class="label">RKO V2</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="card" style="--i:18" href="https://digiphamparikesit.github.io/bcwa-new/" target="_blank" rel="noopener" aria-label="Broadcast WA NEW">
-        <span class="ico">📣</span>
-        <span class="label">Broadcast WA NEW</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-    </div>
-
-    <div class="quick">
-      <div class="section-head">
-        <h2>Menu Cepat</h2>
-        <span class="line"></span>
-      </div>
-      <div class="pills">
-        <a class="pill" href="https://form-mutasi-obat-bmhp.netlify.app/" target="_blank" rel="noopener">Mutasi Obat &amp; BMHP</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/jadwal-new/" target="_blank" rel="noopener">Jadwal Staff + Form Izin</a>
-        <a class="pill" href="https://lap-obatbmhp-exp.netlify.app/" target="_blank" rel="noopener">Expired Obat</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/fascon/" target="_blank" rel="noopener">Fascon</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/broadcast-wa/" target="_blank" rel="noopener">Broadcast WA</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/sdm/" target="_blank" rel="noopener">SDM</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/plate-screw/" target="_blank" rel="noopener">Plate &amp; Screw</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/logbook-farklin/" target="_blank" rel="noopener">Log Farmasi Klinis</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/laporan-harian-farmasi/" target="_blank" rel="noopener">Laporan Harian Depo</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/lap-ifrs/index.html" target="_blank" rel="noopener">Laporan Harian NEW</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/cttn/" target="_blank" rel="noopener">Catatan</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/sprvs-farm/login.html" target="_blank" rel="noopener">Supervisi Farmasi</a>
-        <a class="pill" href="https://telkomsel.zoom.us/j/3909323986?pwd=fIo6kxZgET5p49IUceJG3GmaApuzcH.1" target="_blank" rel="noopener">Zoom Meeting</a>
-        <a class="pill" href="https://obat-program-rs.netlify.app/" target="_blank" rel="noopener">Laporan Obat Program</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/rko-obat-bmhp/" target="_blank" rel="noopener">RKO Obat &amp; BMHP</a>
-        <a class="pill" href="https://drive.google.com/drive/folders/1sLYUZ7m6OOae4fhdY5XUw_xNBHkw1sv6?usp=drive_link" target="_blank" rel="noopener">Dokumen Regulasi &amp; SPO Farmasi</a>
-        <a class="pill" href="https://rko-obatbmhp-v2.netlify.app/login.html" target="_blank" rel="noopener">RKO V2</a>
-        <a class="pill" href="https://digiphamparikesit.github.io/bcwa-new/" target="_blank" rel="noopener">Broadcast WA NEW</a>
-      </div>
-    </div>
-
-    <footer>Digipharm <b>V.4-user</b> — Dashboard Internal Aplikasi</footer>
-
-  </div>
+render(APPS);
+</script>
 </body>
 </html>
